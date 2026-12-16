@@ -194,6 +194,16 @@ def test_audit_trail_is_hash_chained_and_detects_tampering():
     assert not repo.verify_audit_chain()
 
 
+def test_audit_detects_edits_to_the_displayed_columns():
+    for edit in ("actor = 'mallory'", "role = 'analyst'", "action = 'nothing'", "target = 'case:99'",
+                 "ts_event = NULL", "ts_system = '2000-01-01 00:00:00'"):
+        eng, repo, ad = make("AUTONOMOUS")
+        eng.set_mode("ASSISTED", "root", "admin", T0)
+        assert repo.verify_audit_chain()
+        repo.x(f"UPDATE audit_log SET {edit} WHERE id = 1")
+        assert not repo.verify_audit_chain(), edit
+
+
 def test_blast_radius_counts_applied_blocks_only():
     eng, repo, ad = make("AUTONOMOUS")
     repo.set_state("total_users", 4)

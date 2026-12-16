@@ -69,3 +69,17 @@ def test_false_positive_feedback_stops_automation_and_new_actions_reach_the_feed
     repo.x("DELETE FROM suppressions")
     assert "event: action" not in c.get("/stream?once=true").text      # nothing new since the stream opened
     assert _step(eng) == 2
+
+
+def test_reopened_account_is_not_frozen_again(client):  # noqa: F811
+    c, repo = client
+    kc, eng = _world(repo, 95)
+    assert _step(eng) == 2
+    appmod.app.dependency_overrides[appmod.get_engine] = lambda: eng
+    try:
+        assert c.post("/cases/1/account", json={"action": "restore"}, headers=H("admin", "boss", T)).status_code == 200
+    finally:
+        appmod.app.dependency_overrides.clear()
+    before = len(kc.calls)
+    repo.x("INSERT INTO case_risk_hourly VALUES (1,%s,95,0.999,0,0,0,0)", (str(T + timedelta(hours=1)),))
+    assert automation.step(eng, appmod.get_cfg(), T, T + timedelta(hours=1)) == 0 and len(kc.calls) == before

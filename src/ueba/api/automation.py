@@ -54,6 +54,11 @@ def _frozen(repo, case_id: int) -> bool:
     return any(a["action"] == "disable_account" and a["status"] == "applied" for a in repo.actions_of(case_id))
 
 
+def _overridden(repo, case_id: int) -> bool:
+    """A person reopened the account or lifted a measure: the system does not act on this case again."""
+    return any(a["status"] == "reverted" for a in repo.actions_of(case_id))
+
+
 def _apply(eng: PolicyEngine, d: dict, action: str, reason: str, conditions: dict) -> None:
     key = uuid.uuid4().hex
     getattr(eng.adapter, action)(d["user"], key, d["ts"])              # raises before anything is recorded
@@ -68,7 +73,7 @@ def step(eng: PolicyEngine, cfg: dict, start: datetime, end: datetime) -> int:
             break
         cid, t = d["case"], d["ts"]
         muted = repo.active_suppressions(d["user"], t)             # an analyst called these rules a false alarm
-        if _frozen(repo, cid) or (d["rules"] and not d["rules"] - muted):
+        if _frozen(repo, cid) or _overridden(repo, cid) or (d["rules"] and not d["rules"] - muted):
             continue
         if not _done_today(repo, cid, "require_mfa", t):
             _apply(eng, d, "require_mfa", f"{REASON}: kritik risk", {})

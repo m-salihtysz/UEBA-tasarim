@@ -204,12 +204,13 @@ class SqlRepo:
     def audit(self, t_event: datetime | None, actor: str, role: str, action: str, target: str, details: dict | None = None) -> str:
         last = self.q("SELECT hash FROM audit_log ORDER BY id DESC LIMIT 1")
         prev = last[0]["hash"] if last else AUDIT_GENESIS
-        body = json.dumps({"te": str(t_event), "actor": actor, "role": role, "action": action, "target": target,
-                           "details": details or {}}, sort_keys=True, default=str)
+        now = self._ts(datetime.fromtimestamp(time.time()))
+        body = json.dumps({"te": str(t_event), "ts": str(now), "actor": actor, "role": role, "action": action,
+                           "target": target, "details": details or {}}, sort_keys=True, default=str)
         h = hashlib.sha256((prev + body).encode()).hexdigest()
         self.x("INSERT INTO audit_log (ts_system, ts_event, actor, role, action, target, details, prev_hash, hash) "
                "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-               (self._ts(datetime.fromtimestamp(time.time())), self._ts(t_event), actor, role, action, target, body, prev, h))
+               (now, self._ts(t_event), actor, role, action, target, body, prev, h))
         return h
 
     def audit_log(self, limit: int = 1000) -> list[dict]:
@@ -219,6 +220,12 @@ class SqlRepo:
         prev = AUDIT_GENESIS
         for r in self.q("SELECT * FROM audit_log ORDER BY id"):
             if r["prev_hash"] != prev or hashlib.sha256((prev + r["details"]).encode()).hexdigest() != r["hash"]:
+                return False
+            # the hash covers the body; the columns shown on screen must still say what the body says
+            body = json.loads(r["details"])
+            if any(body[k] != r[k] for k in ("actor", "role", "action", "target")) or body["te"] != str(r["ts_event"]):
+                return False
+            if "ts" in body and body["ts"] != str(r["ts_system"]):       # records written before "ts" was added lack it
                 return False
             prev = r["hash"]
         return True
