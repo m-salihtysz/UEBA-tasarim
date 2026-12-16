@@ -1,0 +1,14 @@
+data/
+secrets/
+.env
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tmp/
+.DS_Store
+*.log
+frontend/dist/
+logs/

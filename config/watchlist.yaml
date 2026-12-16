@@ -1,0 +1,11 @@
+# "Departure risk" watch list (docs/TASARIM.md). Separate from the risk score: no alarms, no automatic actions.
+# Entry: a USB connect while USB was used on each of the last usb_run_days days AND career-site visits surged in the
+# last surge_lookback_days. surge = (window count + 1) / (own earlier rate x window + 1); ratio = p90 of the validation
+# values above 1 (label-free). Fixed before the test measurement.
+career_domains: [careerbuilder.com, monster.com, indeed.com, simplyhired.com, jobhuntersbible.com, job-hunt.org, taleo.net]
+surge_window_days: 3
+surge_ratio: 4.2
+surge_lookback_days: 30
+surge_min_history_days: 60
+usb_run_days: 3
+quiet_days: 14          # a new list entry only after this many days without a hit

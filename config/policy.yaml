@@ -1,0 +1,23 @@
+# Faz 5/6 policy settings. Thresholds: validation period only, label-free (see derived_from).
+threshold_medium: 48.0
+threshold_critical: 60.0
+auto_freeze_risk: 90.0    # design decision (2026-12-14), not fitted; validation: 1 user ever reached it
+derived_from:
+  period:
+  - '2010-11-01'
+  - '2010-12-31'
+  seed: 42
+  rule: median daily users above threshold <= target
+  targets:
+    medium: 5
+    critical: 1
+  median_users_at_medium: 5.0
+  median_users_at_critical: 1.0
+# LDAP role -> account class; unlisted roles are 'normal'. Privileged classes always need analyst approval.
+# In a real deployment the privilege must come from IAM, not from a job-title list.
+account_classes:
+  admin: [ITAdmin]
+  manager: [Manager, Director, VicePresident, President, ChiefEngineer, LabManager, AssemblySupervisor]
+  on_call: [SecurityGuard]
+  service: []
+case_close_hours: 72

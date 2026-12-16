@@ -1,0 +1,125 @@
+# Parameters from docs/TASARIM.md.
+paths:
+  raw: data/r4.2
+  answers: data/answers
+  parquet: data/parquet
+  sample: data/sample
+  tmp: data/tmp
+  hmac_key: secrets/hmac_key     # env UEBA_HMAC_KEY_FILE overrides (e.g. /run/secrets/hmac_key)
+  reports: reports
+  features: data/features
+
+duckdb:
+  memory: 3GB
+  threads: 4
+
+seed: 42
+periods:                # approved after Faz 0 (inclusive dates)
+  train: [2010-01-02, 2010-10-31]
+  validation: [2010-11-01, 2010-12-31]
+  test: [2011-01-01, 2011-05-17]
+  assign_by: attack_start          # insider counts in the period containing attack_start
+  carryover: report_separately     # days in later periods are excluded from the main metric
+  warmup_days: 90                  # first days: baseline only, excluded from model training and evaluation
+
+features:
+  window_hours: 24
+  business_hours: [8, 18]        # fallback when history < 30 days: hours 8..17
+  offhours_percentiles: [5, 95]  # expanding (days < d) personal working-hour distribution
+  bounds_events: [Logon, Logoff] # events whose hour-of-day forms the distribution (Logon only = literal 'giris saati')
+  min_history_days: 30
+  session_max_hours: 12          # an unclosed Logon / USB Connect counts as open at most this long
+  usual_pc_share_pct: 10         # usual PC: used on >= 10% of the user's logon days so far
+  usual_pc_max_set: 3            # rule 3 only for users with <= 3 usual PCs
+  shared_pc_min_users: 50        # PC with >= 50 distinct users so far is shared (excluded from rules 2-3)
+
+baseline:
+  peer_chain: [[department, role], [functional_unit, role], [team], []]   # [] = whole company
+  ldap_lag_months: 1
+  short_days: 30
+  long_days: 90
+  mad_scale: 1.4826
+  min_obs_days: 30               # fewer prior same-hour observations -> z is NaN (cold start)
+  min_peer_members: 3
+  epsilon_default: 1.0
+  # per-feature override (units). file/file_usb: median of the non-zero 24 h values in the effective training period
+  epsilon: {email_ext_mb: 0.1, file_usb: 5.0, file: 5.0}
+  peer_min_size: 10
+  poison_risk_threshold: 50
+
+rules:
+  domain_categories_approved: true
+  rule6_enabled: true
+  rule6_categories: [cloud_file_sharing, image_hosting, remote_access, leak_site, keylogger_tools, torrent_piracy]
+  rule6_categories_ablation: [cloud_file_sharing, image_hosting, remote_access]
+  category_file: config/domain_categories.csv
+  tuning:                             # validation-only, label-free
+    floor_percentile: 99              # of the non-zero 24 h values in the validation period
+  high_volume_z: 3.0
+  file_rule_min_prior_events: 5       # rule 5 runs only for users with a file log (>= N prior file events)
+  # absolute floors: initial values ~ training-period p99.5 of the 24 h value (label-free); tuned on validation only
+  file_usb_floor: 32
+  email_ext_mb_floor: 0.218
+  new_ext_rcpt_floor: 1
+  # id: points, confidence (rule 8 removed: no download info in http.csv)
+  catalog:
+    1: {points: 5,  confidence: 0.5, mitre: T1078,            mitre_verified: false}
+    2: {points: 10, confidence: 0.5, mitre: T1078,            mitre_verified: false}
+    3: {points: 20, confidence: 0.8, mitre: T1078,            mitre_verified: false}
+    4: {points: 20, confidence: 0.8, mitre: T1052.001,        mitre_verified: false}
+    5: {points: 35, confidence: 1.0, mitre: "T1052.001,T1074", mitre_verified: false}
+    6: {points: 25, confidence: 0.8, mitre: T1567,            mitre_verified: false}
+    7: {points: 20, confidence: 0.8, mitre: T1048.003,        mitre_verified: false}
+    9: {points: 25, confidence: 1.0, mitre: T1048.003,        mitre_verified: false}
+
+anomaly:
+  model: isolation_forest
+  n_estimators: 300
+  max_samples: 256
+  train_sample_rows: 1000000     # random rows of the effective training period (seeded)
+  z_clip: 20.0
+  model_dir: data/models
+  seeds_experiment: 5
+  q_floor: 0.95
+
+risk:
+  half_life_fast_hours: 72
+  half_life_slow_days: 14
+  lambda_slow: 0.4
+  anomaly_max_points: 30
+  diversity_step: 0.10
+  diversity_cap: 1.4
+  diversity_window_hours: 72
+  chronic_damping: true          # deviation from the spec formula (see TASARIM.md section 11)
+  chronic_c: 1                 # evidence x 1/(1 + days_triggered_last_30 / c); set by `ueba calibrate --select-c`
+  chronic_window_days: 30
+  threshold_medium: 50
+  threshold_critical: 80
+
+policy:
+  mode: SHADOW
+  assisted_timeout_minutes: 30
+  autonomous_max_per_hour: 2
+  autonomous_min_channels: 3
+  autonomous_q: 0.99
+  suppression_days: 7
+
+calibration:                     # validation-only, label-free
+  poison_percentile: 99          # poisoning threshold = this percentile of daily max risk in the effective training period
+  target_mask_share: 0.02
+  c_grid: [0.5, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+  budget_users_per_day: 5
+
+evaluation:
+  seeds: [42, 43, 44, 45, 46]
+  daily_case_budget: 5
+  budgets: [1, 3, 5, 10]
+  bootstrap: 1000
+  bootstrap_seed: 20110517
+  threshold_quantiles: [0.90, 0.95, 0.97, 0.98, 0.985, 0.99, 0.992, 0.994, 0.996, 0.998, 0.999]
+  threshold_objective: actor_f1      # validation-only; the only quantity fitted with insider labels
+  weighted_sum: {rule: 0.5, anomaly: 0.5, rule_window_hours: 72}
+  oracle_hr: {horizon_days: 60, factor: 1.5}
+  ablation:
+    content_features: false
+    oracle_hr_signal: false

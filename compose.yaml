@@ -1,0 +1,102 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ueba}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-ueba}
+    ports:
+      - "127.0.0.1:5432:5432"     # host-side jobs (ueba replay) only; not published on other interfaces
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/demo:/docker-entrypoint-initdb.d:ro     # schema + Faz 5 replay demo data, loaded on a fresh volume only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      UEBA_CONFIG: /app/config/default.yaml
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ueba}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-ueba}
+      UEBA_ADAPTER: ${UEBA_ADAPTER:-keycloak}       # "mock" records actions without touching any identity system
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_PUBLIC_URL: http://localhost:8081
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-change-me}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-demo-1234}
+      UEBA_AUTH: ${UEBA_AUTH:-keycloak}             # SOC staff log in through Keycloak
+      SOC_USER_PASSWORD: ${SOC_USER_PASSWORD:-soc-1234}
+      UI_URL: http://localhost:8080
+    secrets:
+      - hmac_key
+    ports:
+      - "127.0.0.1:8000:8000"
+    # no data/ mounts: api never sees raw data or the answer key
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8080:80"
+
+  keycloak:                      # the fictional company's identity system (dev mode, demo only)
+    image: quay.io/keycloak/keycloak:26.3
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-change-me}
+      JAVA_OPTS_APPEND: "-Xms128m -Xmx512m"
+      KC_HOSTNAME: http://localhost:8081              # what the browser sees ...
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"         # ... while the API talks to keycloak:8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - kcdata:/opt/keycloak/data
+
+  pipeline:
+    profiles: ["pipeline"]
+    build: .
+    entrypoint: []
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ueba}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-ueba}
+      UEBA_CONFIG: /app/config/default.yaml
+      UEBA_DUCKDB_MEMORY: ${UEBA_DUCKDB_MEMORY:-3GB}
+      UEBA_DUCKDB_THREADS: ${UEBA_DUCKDB_THREADS:-4}
+    secrets:
+      - hmac_key
+    volumes:
+      - ./data/r4.2:/app/data/r4.2:ro
+      - ./data/parquet:/app/data/parquet
+      - ./data/tmp:/app/data/tmp
+      - ./reports:/app/reports
+
+  evaluation:
+    profiles: ["evaluation"]
+    build: .
+    entrypoint: []
+    environment:
+      UEBA_CONFIG: /app/config/default.yaml
+      UEBA_DUCKDB_MEMORY: ${UEBA_DUCKDB_MEMORY:-3GB}
+      UEBA_DUCKDB_THREADS: ${UEBA_DUCKDB_THREADS:-4}
+    volumes:
+      - ./data/answers:/app/data/answers:ro
+      - ./data/parquet:/app/data/parquet:ro
+      - ./data/tmp:/app/data/tmp
+      - ./reports:/app/reports
+
+secrets:
+  hmac_key:
+    file: ./secrets/hmac_key
+
+volumes:
+  dbdata:
+  kcdata:
