@@ -1,0 +1,310 @@
+[
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /cases",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /cases/{id}",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /overview",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /audit",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /watchlist",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /reviews",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /users/{kullanıcı}/risk",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /policy/mode",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /replay/state",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /stream",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /docs",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz GET /openapi.json",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz hesap dondurma onayı (POST approve)",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Oturumsuz /health (açık uç)",
+  "expected": 200,
+  "got": 200,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Sahte oturum çerezi",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Kimlik doğrulama",
+  "test": "Sahte X-Role: admin başlığı (çerezsiz)",
+  "expected": 401,
+  "got": 401,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Analist, sahte X-Role: admin ile denetim kaydını okuyamaz",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Analist denetim kaydını okuyamaz",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Analist çalışma modunu değiştiremez",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Analist acil durdurma anahtarını kullanamaz",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Analist itirazı karara bağlayamaz",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi denetim kaydını okur",
+  "expected": 200,
+  "got": 200,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi yazamaz: POST /cases/{id}/approve",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi yazamaz: POST /cases/{id}/reject",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi yazamaz: POST /cases/{id}/feedback",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi yazamaz: POST /cases/{id}/account",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Yetkilendirme",
+  "test": "Denetçi yazamaz: POST /policy/kill-switch",
+  "expected": 403,
+  "got": 403,
+  "pass": true
+ },
+ {
+  "group": "Girdi doğrulama",
+  "test": "SQL enjeksiyonu: durum süzgeci",
+  "expected": 200,
+  "got": 200,
+  "pass": true
+ },
+ {
+  "group": "Girdi doğrulama",
+  "test": "SQL enjeksiyonu süzgeci kayıt döndürmez",
+  "expected": 0,
+  "got": 0,
+  "pass": true
+ },
+ {
+  "group": "Girdi doğrulama",
+  "test": "Sayısal olmayan vaka numarası",
+  "expected": 422,
+  "got": 422,
+  "pass": true
+ },
+ {
+  "group": "Girdi doğrulama",
+  "test": "Olmayan vaka",
+  "expected": 404,
+  "got": 404,
+  "pass": true
+ },
+ {
+  "group": "Girdi doğrulama",
+  "test": "Hatalı gövde (kill switch)",
+  "expected": 422,
+  "got": 422,
+  "pass": true
+ },
+ {
+  "group": "Oturum",
+  "test": "Oturum çerezi HttpOnly",
+  "expected": true,
+  "got": true,
+  "pass": true
+ },
+ {
+  "group": "Oturum",
+  "test": "Oturum çerezi SameSite=Lax/Strict",
+  "expected": true,
+  "got": true,
+  "pass": true
+ },
+ {
+  "group": "Oturum",
+  "test": "Oturum çerezi Secure (yerel HTTP demoda beklenmez)",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "HTTP başlıkları",
+  "test": "Arayüzde content-security-policy",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "HTTP başlıkları",
+  "test": "Arayüzde x-frame-options",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "HTTP başlıkları",
+  "test": "Arayüzde x-content-type-options",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "HTTP başlıkları",
+  "test": "Arayüzde referrer-policy",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "HTTP başlıkları",
+  "test": "Sunucu sürüm bilgisi gizli",
+  "expected": true,
+  "got": false,
+  "pass": false
+ },
+ {
+  "group": "Ağ",
+  "test": "Port 8080 yerel ağ adresinden erişilemez",
+  "expected": true,
+  "got": true,
+  "pass": true
+ },
+ {
+  "group": "Ağ",
+  "test": "Port 8000 yerel ağ adresinden erişilemez",
+  "expected": true,
+  "got": true,
+  "pass": true
+ },
+ {
+  "group": "Ağ",
+  "test": "Port 8081 yerel ağ adresinden erişilemez",
+  "expected": true,
+  "got": true,
+  "pass": true
+ },
+ {
+  "group": "Ağ",
+  "test": "Port 5432 yerel ağ adresinden erişilemez",
+  "expected": true,
+  "got": true,
+  "pass": true
+ }
+]

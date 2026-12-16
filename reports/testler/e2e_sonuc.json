@@ -1,0 +1,362 @@
+[
+ {
+  "group": "Giriş ve roller",
+  "test": "Oturumsuz GET /cases reddedilir",
+  "pass": true,
+  "got": "401"
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Oturumsuz GET /audit reddedilir",
+  "pass": true,
+  "got": "401"
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Oturumsuz GET /overview reddedilir",
+  "pass": true,
+  "got": "401"
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "analist Keycloak ile giriş yapar",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "yonetici Keycloak ile giriş yapar",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "yonetici2 Keycloak ile giriş yapar",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "denetci Keycloak ile giriş yapar",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Analist menüsünde denetim izi yok",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Yönetici menüsünde denetim izi var",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Denetçi ilk olarak denetim izini görür",
+  "pass": true,
+  "got": "['Denetim izi', 'Genel bakış', 'Vakalar', 'Kullanıcı profili', 'İzleme listesi', 'İtirazlar']"
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Analist denetim kaydını okuyamaz",
+  "pass": true,
+  "got": "403"
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Genel bakış iki grafik çizer",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka listesi dolu",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Durum süzgeci yalnızca açık vakaları gösterir",
+  "pass": true,
+  "got": "3"
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka ayrıntısında 'Risk zaman çizelgesi' bölümü",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka ayrıntısında 'Tetiklenen kurallar' bölümü",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka ayrıntısında 'Neden bu skor?' bölümü",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka ayrıntısında 'Kimlik sistemi (Keycloak)' bölümü",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Vaka ayrıntısında 'Eylem geçmişi' bölümü",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Kullanıcı profili risk geçmişini ve bilgisayarları gösterir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "İzleme listesi dolu",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Ekranlar",
+  "test": "Olay zaman çizelgesi replay saatinden sonrasını göstermez",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Müdahale",
+  "test": "Çalışan portala giriş yapabilir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Müdahale",
+  "test": "MFA isteği kimlik sistemine yazılır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Müdahale",
+  "test": "Portal ikinci faktör kurulumu ister",
+  "pass": true,
+  "got": "second_factor"
+ },
+ {
+  "group": "Müdahale",
+  "test": "Hesap kimlik sisteminde kapatılır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Müdahale",
+  "test": "Dondurulan hesap portala giremez",
+  "pass": true,
+  "got": "refused"
+ },
+ {
+  "group": "Müdahale",
+  "test": "Hesap yeniden açılır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Müdahale",
+  "test": "Açılan hesap portala yeniden girer",
+  "pass": true,
+  "got": "ok"
+ },
+ {
+  "group": "Müdahale",
+  "test": "Analist yetkili hesabı donduramaz",
+  "pass": true,
+  "got": "403"
+ },
+ {
+  "group": "Müdahale",
+  "test": "Denetçi hesap donduramaz",
+  "pass": true,
+  "got": "403"
+ },
+ {
+  "group": "Müdahale",
+  "test": "Analist kararı kaydedilir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "İtiraz kaydedilir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "Açık itiraz varken hesap doğrudan açılamaz",
+  "pass": true,
+  "got": "400"
+ },
+ {
+  "group": "İtiraz",
+  "test": "Analist itirazı karara bağlayamaz",
+  "pass": true,
+  "got": "403"
+ },
+ {
+  "group": "İtiraz",
+  "test": "Yönetici itirazı kabul edince hesap açılır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "İkinci itiraz kaydedilir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "Engeli uygulayan yönetici kendi itirazını karara bağlayamaz",
+  "pass": true,
+  "got": "403"
+ },
+ {
+  "group": "İtiraz",
+  "test": "İkinci yönetici itirazı reddeder",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "Reddedilen itirazda hesap kapalı kalır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "İtiraz",
+  "test": "Yönetici sonradan hesabı açabilir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Replay",
+  "test": "Oynat düğmesi olay saatini ilerletir",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Replay",
+  "test": "Duraklat düğmesi durdurur",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Acil durdurma",
+  "test": "Düğme otomatik önlemleri durdurur",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Acil durdurma",
+  "test": "Durdurulmuşken sistem önlem almaz",
+  "pass": true,
+  "got": "0"
+ },
+ {
+  "group": "Acil durdurma",
+  "test": "Düğme önlemleri yeniden açar",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Otomatik önlem",
+  "test": "Kritik riskte sistem kendiliğinden MFA ister",
+  "pass": true,
+  "got": "9"
+ },
+ {
+  "group": "Denetim izi",
+  "test": "Zincir bütünlüğü doğrulanır",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'login' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'require_mfa' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'disable_account' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'restore_account' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'feedback' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'appeal_submitted' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'appeal_overturn' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'appeal_uphold' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "'kill_switch' kayda geçmiş",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Denetim izi",
+  "test": "Denetçi ekranında bütünlük göstergesi",
+  "pass": true,
+  "got": ""
+ },
+ {
+  "group": "Arayüz",
+  "test": "Tarayıcıda yakalanmamış hata yok",
+  "pass": true,
+  "got": "[]"
+ },
+ {
+  "group": "Giriş ve roller",
+  "test": "Çıkış oturumu kapatır",
+  "pass": true,
+  "got": ""
+ }
+]
