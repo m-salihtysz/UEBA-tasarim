@@ -2,7 +2,7 @@
 
 CERT r4.2 üzerinde çalışan bir kullanıcı ve varlık davranış analitiği (UEBA) sistemi. Kural ve anomali sinyallerini
 zamanla azalan **birikimli bir risk skorunda** birleştirir, riske göre kademeli müdahale uygular ve her alarmın gerekçesini
-gösterir. Bitirme projesi (BSM 401, Sakarya Üniversitesi); teknik şartname: [docs/TASARIM.md](docs/TASARIM.md).
+gösterir. Tasarım projesi (BSM 401, Sakarya Üniversitesi); teknik şartname: [docs/TASARIM.md](docs/TASARIM.md).
 
 **Sistem tanıtım sunumu:** [sunum.pdf](sunum.pdf) (ekran görüntüleriyle)
 
@@ -77,6 +77,7 @@ Canlı ve çevrimdışı yol aynı puanlama kodunu kullanır. Takma adlar `HMAC-
 | `config/` | Eşikler, kural puanları, alan adı kategorileri |
 | `db/` | Veritabanı şeması ve demo verisi |
 | `tests/` | Küçük sentetik veriyle çalışan testler (ham veri gerekmez) |
+| `e2e/` | Çalışan demoda uçtan uca test |
 
 ## Geliştirme
 
@@ -84,8 +85,12 @@ Canlı ve çevrimdışı yol aynı puanlama kodunu kullanır. Takma adlar `HMAC-
 make setup      # Python bağımlılıkları
 make test       # birim testleri
 make smoke      # çalışan API'yi denetler
+make e2e        # çalışan demoda uçtan uca test (tarayıcı, API, Keycloak)
 make down       # servisleri durdurur
 ```
+
+`make e2e` demo üzerinde gerçekten işlem yapar (dondurma, itiraz, replay) ve kayıt bırakır. Acil durdurma ve otomatik
+önlem kontrolleri yalnızca temiz demoda çalışır: `docker compose down -v && docker compose up -d`.
 
 ## Hattı ham veriden yeniden üretmek
 

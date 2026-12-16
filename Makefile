@@ -1,4 +1,4 @@
-.PHONY: setup test secret discover sample features train-model score replay shadow-report up down smoke
+.PHONY: setup test secret discover sample features train-model score replay shadow-report up down smoke e2e
 
 setup:
 	uv sync --extra api
@@ -48,3 +48,7 @@ replay:
 
 shadow-report:
 	uv run ueba shadow-report
+
+e2e:
+	uv run --no-project --with playwright==1.64.1 playwright install chromium
+	uv run --no-project --with playwright==1.64.1 python e2e/e2e_test.py
