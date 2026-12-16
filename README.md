@@ -111,6 +111,17 @@ uv run ueba demo-events && uv run ueba demo-profiles
 uv run ueba watchlist && uv run ueba watchlist-eval
 ```
 
+## Veri seti ve atıf
+
+Deneyler ve depodaki demo verisi (`db/demo/`), CERT Insider Threat Test Dataset r4.2'den türetilmiştir
+(Carnegie Mellon University, ExactData, LLC ile). Veri sentetiktir.
+
+> Lindauer, Brian (2020). *Insider Threat Test Dataset*. Carnegie Mellon University. Dataset.
+> https://doi.org/10.1184/R1/12841247.v1
+
+Lisans: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Demo verisinde kimlikler takma adlandırılmış,
+kayıtlar süzülmüş, gruplanmış ve sistemin ürettiği risk sonuçları eklenmiştir.
+
 ## Kurallar
 
 - `data/` git'e ve Docker imajlarına girmez.
