@@ -5,7 +5,7 @@ from ueba.common.config import load_config
 
 @click.group()
 def main() -> None:
-    """UEBA + SOAR command line."""
+    """UEBA command line."""
 
 
 @main.command()

@@ -1,4 +1,4 @@
-# UEBA + SOAR İç Tehdit Platformu — Uygulama Şartnamesi
+# UEBA İç Tehdit Platformu — Uygulama Şartnamesi
 
 Bu dosya, v3 tasarım raporunun uygulamaya dönük ve düzeltilmiş halidir. Rapor ile bu dosya çelişirse **bu dosya geçerlidir**.
 `KARAR GEREKİR` işareti gördüğünde tahmin etme; kullanıcıya sor.
@@ -171,7 +171,7 @@ Alarm kartı: (1) kural kanıtları (kural, zaman, puan), (2) SHAP TreeExplainer
 - **Ayrıcalıklı hesap sınıfı** LDAP unvanlarından türetilmiş bir vekildir; gerçek ortamda IAM/PAM kaynağından gelmelidir. Servis ve nöbetçi hesapları veride yoktur (`SecurityGuard` nöbetçi vekili olarak alındı).
 - Dashboard yalnızca takma adları gösterir; giriş Keycloak üzerindendir (bkz. 4 "Giriş ve roller"); `X-Role` başlığı yalnızca kimlik doğrulama kapalıyken (testler) kullanılır. Sistem yalnızca demo içindir.
 
-## 4. Politika motoru (SOAR)
+## 4. Politika motoru
 
 | Mod | Davranış |
 | --- | --- |
